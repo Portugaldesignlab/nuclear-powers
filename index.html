@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUCLEAR POWERS — Global Arsenal Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--void:#020408;--panel:#0a0e17;--border:#1a2233;--dim:#1e2d44;--amber:#d4821a;--amber-bright:#f0a030;--red:#c0392b;--red-bright:#e74c3c;--green:#2ecc71;--cyan:#1abc9c;--text:#c8d8e8;--text-dim:#5a7090;--text-bright:#e8f0f8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font-family:'Share Tech Mono',monospace;overflow-x:hidden;cursor:crosshair}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(26,34,51,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(26,34,51,.4) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9999}
+header{position:relative;z-index:10;border-bottom:1px solid var(--amber);padding:40px 60px 30px;background:linear-gradient(180deg,rgba(212,130,26,.05) 0%,transparent 100%)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.classification{font-size:10px;letter-spacing:6px;color:var(--red-bright);animation:blink 2s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.timestamp{font-size:11px;color:var(--text-dim);text-align:right}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,64px);font-weight:900;letter-spacing:8px;color:var(--text-bright);text-shadow:0 0 40px rgba(212,130,26,.3),0 0 80px rgba(212,130,26,.1);line-height:1;margin-bottom:10px}
+.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:18px;color:var(--amber);letter-spacing:2px}
+.header-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:30px;background:var(--border);border:1px solid var(--border)}
+.stat-box{background:var(--panel);padding:16px 20px;text-align:center}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:700;color:var(--amber-bright)}
+.stat-label{font-size:9px;letter-spacing:3px;color:var(--text-dim);margin-top:4px}
+nav{position:sticky;top:0;z-index:100;background:rgba(2,4,8,.95);border-bottom:1px solid var(--dim);padding:0 60px;display:flex;backdrop-filter:blur(10px)}
+nav a{color:var(--text-dim);text-decoration:none;font-size:10px;letter-spacing:3px;padding:16px 20px;border-right:1px solid var(--border);transition:all .2s;position:relative}
+nav a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--amber);transform:scaleX(0);transition:transform .2s}
+nav a:hover{color:var(--amber-bright)}nav a:hover::after{transform:scaleX(1)}
+main{position:relative;z-index:10;max-width:1400px;margin:0 auto;padding:60px}
+.section-header{display:flex;align-items:center;gap:20px;margin-bottom:40px;margin-top:80px}
+.section-header:first-child{margin-top:0}
+.section-num{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--red-bright);letter-spacing:2px}
+.section-title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;letter-spacing:6px;color:var(--text-bright)}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--amber),var(--red),var(--dim))}
+.timeline-item{position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);animation:slideIn .5s forwards}
+@keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+.timeline-item:nth-child(1){animation-delay:.1s}.timeline-item:nth-child(2){animation-delay:.2s}.timeline-item:nth-child(3){animation-delay:.3s}.timeline-item:nth-child(4){animation-delay:.4s}.timeline-item:nth-child(5){animation-delay:.5s}.timeline-item:nth-child(6){animation-delay:.6s}.timeline-item:nth-child(7){animation-delay:.7s}.timeline-item:nth-child(8){animation-delay:.8s}.timeline-item:nth-child(9){animation-delay:.9s}.timeline-item:nth-child(10){animation-delay:1s}.timeline-item:nth-child(11){animation-delay:1.1s}.timeline-item:nth-child(12){animation-delay:1.2s}
+.timeline-dot{position:absolute;left:-46px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid var(--void);box-shadow:0 0 10px var(--amber)}
+.timeline-dot.red{background:var(--red-bright);box-shadow:0 0 10px var(--red-bright)}.timeline-dot.cyan{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.timeline-year{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--amber-bright);font-weight:700;margin-bottom:4px}
+.timeline-event{font-size:13px;font-weight:700;color:var(--text-bright);margin-bottom:4px;letter-spacing:1px}
+.timeline-desc{font-family:'Crimson Pro',serif;font-size:15px;color:var(--text-dim);line-height:1.6;max-width:700px}
+.countries-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:2px;background:var(--border);border:1px solid var(--border)}
+.country-card{background:var(--panel);padding:28px;position:relative;overflow:hidden;transition:background .3s;cursor:pointer}
+.country-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent-color,var(--amber))}
+.country-card:hover{background:var(--dim)}
+.bg-flag{position:absolute;top:16px;right:20px;font-size:48px;opacity:.12;line-height:1;transition:opacity .3s}
+.country-card:hover .bg-flag{opacity:.22}
+.country-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.country-name{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--text-bright);letter-spacing:3px}
+.country-status{font-size:9px;letter-spacing:2px;padding:3px 8px;border-radius:2px}
+.status-declared{background:rgba(192,57,43,.2);color:var(--red-bright);border:1px solid var(--red)}
+.status-undeclared{background:rgba(212,130,26,.2);color:var(--amber-bright);border:1px solid var(--amber)}
+.status-nato{background:rgba(26,188,156,.2);color:var(--cyan);border:1px solid var(--cyan)}
+.country-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.meta-label{font-size:9px;letter-spacing:2px;color:var(--text-dim);margin-bottom:2px}
+.meta-value{font-size:14px;color:var(--text-bright);font-weight:700}
+.meta-value.highlight{color:var(--amber-bright)}.meta-value.danger{color:var(--red-bright)}
+.warhead-bar-wrap{margin-bottom:12px}
+.warhead-bar-label{display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:var(--text-dim);margin-bottom:4px}
+.warhead-bar{height:4px;background:var(--dim);border-radius:2px;overflow:hidden}
+.warhead-fill{height:100%;border-radius:2px;background:var(--fill-color,var(--amber));transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+.warhead-fill.animated{width:var(--fill-pct)}
+.delivery-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:9px;letter-spacing:1px;padding:3px 8px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-dim);border-radius:2px}
+.country-desc{font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.6;margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.map-section{background:var(--panel);border:1px solid var(--border);padding:40px;position:relative;overflow:hidden}
+.map-placeholder{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:30px 0}
+.nuclear-dot{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:default;transition:transform .2s}
+.nuclear-dot:hover{transform:scale(1.1)}
+.dot-ring{width:60px;height:60px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;position:relative}
+.dot-ring::before{content:'';position:absolute;width:100%;height:100%;border-radius:50%;border:2px solid currentColor;opacity:.3;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.3}100%{transform:scale(1.8);opacity:0}}
+.dot-inner{width:20px;height:20px;border-radius:50%;background:currentColor}
+.dot-name{font-size:9px;letter-spacing:2px;opacity:.8}
+.compare-table{width:100%;border-collapse:collapse;font-size:12px}
+.compare-table th{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:3px;color:var(--text-dim);padding:12px 16px;text-align:left;border-bottom:1px solid var(--amber);background:var(--panel);position:sticky;top:61px}
+.compare-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.compare-table tr:hover td{background:var(--dim)}
+.rank-num{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:var(--border)}
+.country-cell{display:flex;align-items:center;gap:10px}
+.flag-lg{font-size:22px}
+.mini-bar-wrap{display:flex;align-items:center;gap:8px}
+.mini-bar{flex:1;max-width:120px;height:3px;background:var(--dim);border-radius:2px;overflow:hidden}
+.mini-fill{height:100%;border-radius:2px}
+.treaty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.treaty-card{border:1px solid var(--border);padding:24px;background:var(--panel);position:relative;transition:border-color .2s}
+.treaty-card:hover{border-color:var(--amber)}
+.treaty-year{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--border);position:absolute;top:16px;right:20px}
+.treaty-name{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:2px;color:var(--amber-bright);margin-bottom:8px;padding-right:60px}
+.treaty-full{font-size:13px;color:var(--text-dim);margin-bottom:10px;font-family:'Crimson Pro',serif}
+.treaty-status{font-size:9px;letter-spacing:2px;padding:3px 8px;border-radius:2px;display:inline-block;margin-top:10px}
+.active{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.3)}
+.inactive{background:rgba(192,57,43,.15);color:var(--red-bright);border:1px solid rgba(192,57,43,.3)}
+.warning-banner{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.3);border-left:4px solid var(--red-bright);padding:16px 24px;margin-bottom:60px;display:flex;align-items:center;gap:16px}
+.warning-icon{font-size:24px;animation:blink 1.5s step-end infinite}
+.warning-text{font-size:11px;color:var(--text-dim);line-height:1.6;font-family:'Crimson Pro',serif}
+footer{border-top:1px solid var(--amber);padding:30px 60px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10;background:linear-gradient(0deg,rgba(212,130,26,.04) 0%,transparent 100%)}
+.footer-text{font-size:10px;letter-spacing:3px;color:var(--text-dim)}
+@media(max-width:768px){header,nav,main,footer{padding-left:20px;padding-right:20px}.header-stats{grid-template-columns:repeat(2,1fr)}h1{font-size:28px;letter-spacing:4px}nav{overflow-x:auto}.countries-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="classification">▶ STRATEGIC NUCLEAR INTELLIGENCE REPORT — EDUCATIONAL USE ONLY ◀</div>
+    <div class="timestamp"><div id="clock"></div><div style="color:var(--text-dim);font-size:10px;margin-top:4px">ZULU TIME · UTC+0</div></div>
+  </div>
+  <h1>NUCLEAR POWERS</h1>
+  <div class="subtitle">Global Arsenal Intelligence &amp; Strategic Reach Platform</div>
+  <div class="header-stats">
+    <div class="stat-box"><div class="stat-num">9</div><div class="stat-label">NUCLEAR STATES</div></div>
+    <div class="stat-box"><div class="stat-num">~12,500</div><div class="stat-label">TOTAL WARHEADS</div></div>
+    <div class="stat-box"><div class="stat-num">2,000+</div><div class="stat-label">TESTS SINCE 1945</div></div>
+    <div class="stat-box"><div class="stat-num">1945</div><div class="stat-label">NUCLEAR AGE BEGINS</div></div>
+  </div>
+</header>
+<nav>
+  <a href="#history">HISTORY</a>
+  <a href="#powers">POWERS</a>
+  <a href="#comparison">COMPARISON</a>
+  <a href="#reach">REACH</a>
+  <a href="#treaties">TREATIES</a>
+</nav>
+<main>
+  <div class="warning-banner">
+    <div class="warning-icon">⚠</div>
+    <div class="warning-text">This platform presents publicly available data for educational and geopolitical analysis. Warhead counts are estimates based on SIPRI, FAS, and the Bulletin of the Atomic Scientists. Data reflects 2024–2025 estimates.</div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history">
+    <div class="section-header">
+      <span class="section-num">01 //</span>
+      <span class="section-title">HISTORY OF THE NUCLEAR AGE</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1938</div><div class="timeline-event">NUCLEAR FISSION DISCOVERED</div><div class="timeline-desc">Otto Hahn, Fritz Strassmann, Lise Meitner, and Otto Frisch split the uranium atom — releasing enormous energy and laying the theoretical foundation for all nuclear weapons.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1939</div><div class="timeline-event">EINSTEIN–SZILARD LETTER</div><div class="timeline-desc">Albert Einstein warns President Roosevelt that Germany may be pursuing atomic weapons. This letter directly triggers the Manhattan Project — the most ambitious secret weapons program in history.</div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">1942–1945</div><div class="timeline-event">THE MANHATTAN PROJECT</div><div class="timeline-desc">A $2 billion U.S.-led secret program involving 130,000 people across Los Alamos, Oak Ridge, and Hanford. J. Robert Oppenheimer leads weapons design at Los Alamos National Laboratory.</div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">JULY 16, 1945</div><div class="timeline-event">TRINITY TEST — WORLD'S FIRST NUCLEAR DETONATION</div><div class="timeline-desc">The world's first nuclear device — a plutonium implosion weapon — detonates at 5:29 AM in New Mexico. Yield: ~21 kilotons. Oppenheimer recalls: <em>"Now I am become Death, destroyer of worlds."</em></div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">AUGUST 6 &amp; 9, 1945</div><div class="timeline-event">HIROSHIMA &amp; NAGASAKI</div><div class="timeline-desc">"Little Boy" (uranium, ~15 kt) strikes Hiroshima; "Fat Man" (plutonium, ~21 kt) strikes Nagasaki. Estimated 110,000–210,000 deaths. Japan surrenders August 15, ending WWII. The only wartime use of nuclear weapons in history.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1949</div><div class="timeline-event">USSR FIRST TEST — "JOE-1"</div><div class="timeline-desc">The Soviet Union detonates RDS-1, ending the American nuclear monopoly and igniting the Cold War arms race. The design was aided by intelligence gathered from Manhattan Project espionage networks.</div></div>
+      <div class="timeline-item"><div class="timeline-dot cyan"></div><div class="timeline-year">1952–1953</div><div class="timeline-event">THERMONUCLEAR ERA BEGINS</div><div class="timeline-desc">The U.S. detonates "Ivy Mike" (10.4 megatons) — the first hydrogen bomb. The USSR follows in 1953. Thermonuclear weapons are ~1,000× more powerful than fission bombs. Civilization-ending capability is achieved.</div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">OCTOBER 30, 1961</div><div class="timeline-event">TSAR BOMBA — LARGEST EXPLOSION IN HUMAN HISTORY</div><div class="timeline-desc">The Soviet Union detonates a 50-megaton thermonuclear device over Novaya Zemlya. Shockwave circles Earth three times. Visible from 1,000 km. Originally designed for 100 MT — scaled back to reduce fallout.</div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">OCTOBER 1962</div><div class="timeline-event">CUBAN MISSILE CRISIS — 13 DAYS FROM ANNIHILATION</div><div class="timeline-desc">Soviet missiles in Cuba trigger a U.S. naval blockade. Humanity's closest brush with nuclear war. A Soviet submarine incident nearly triggered an unauthorized launch. Resolved October 28 through back-channel diplomacy.</div></div>
+      <div class="timeline-item"><div class="timeline-dot cyan"></div><div class="timeline-year">1968</div><div class="timeline-event">NON-PROLIFERATION TREATY OPENS FOR SIGNATURE</div><div class="timeline-desc">190 nations eventually sign the NPT cornerstone of global non-proliferation. Five recognized nuclear states agree to disarmament goals. India, Pakistan, Israel never joined. North Korea withdrew in 2003.</div></div>
+      <div class="timeline-item"><div class="timeline-dot cyan"></div><div class="timeline-year">1991</div><div class="timeline-event">COLD WAR ENDS — ARMS REDUCTION BEGINS</div><div class="timeline-desc">At peak Cold War, U.S. and USSR held ~70,000 combined warheads. START I begins dismantling thousands. By 2024, global stockpiles fell to ~12,500 — but new hypersonic delivery systems replace raw numbers.</div></div>
+      <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-year">2006 – PRESENT</div><div class="timeline-event">NEW PROLIFERATION ERA</div><div class="timeline-desc">North Korea tests its first weapon in 2006 (six total tests). Russia deploys Avangard (Mach 27) hypersonic glide vehicles. China rapidly expands toward 1,500 warheads. The last U.S.–Russia treaty (New START) is suspended in 2023.</div></div>
+    </div>
+  </div>
+
+  <!-- POWERS -->
+  <div id="powers">
+    <div class="section-header">
+      <span class="section-num">02 //</span>
+      <span class="section-title">NUCLEAR STATES — ARSENAL &amp; DOCTRINE</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="countries-grid">
+
+      <div class="country-card" style="--accent-color:#e74c3c">
+        <div class="bg-flag">🇺🇸</div>
+        <div class="country-header"><div class="country-name">UNITED STATES</div><div class="country-status status-declared">NPT P5</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value danger">~5,550</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~1,700</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">JULY 1945</div></div>
+          <div class="meta-item"><div class="meta-label">YIELD RANGE</div><div class="meta-value highlight">0.3 kt – 1.2 MT</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>RELATIVE ARSENAL</span><span>5,550</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:88%;--fill-color:#e74c3c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">MINUTEMAN III ICBM</span><span class="tag">TRIDENT II D5 SLBM</span><span class="tag">B-2 STEALTH BOMBER</span><span class="tag">B-21 RAIDER</span><span class="tag">B61-12 TACTICAL</span></div>
+        <div class="country-desc">Full nuclear triad: land-based ICBMs, submarine-launched ballistic missiles, and strategic bombers. No official "No First Use" declaration. Spending $50B+/year on modernization through the 2030s across all three legs.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#e74c3c">
+        <div class="bg-flag">🇷🇺</div>
+        <div class="country-header"><div class="country-name">RUSSIA</div><div class="country-status status-declared">NPT P5</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value danger">~6,255</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~1,558</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">AUG 1949</div></div>
+          <div class="meta-item"><div class="meta-label">YIELD RANGE</div><div class="meta-value highlight">Low kt – 800 kt</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>RELATIVE ARSENAL (WORLD'S LARGEST)</span><span>6,255</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:100%;--fill-color:#e74c3c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">RS-28 SARMAT (SATAN II)</span><span class="tag">BULAVA SLBM</span><span class="tag">TU-160 BLACKJACK</span><span class="tag">AVANGARD MACH 27</span><span class="tag">POSEIDON TORPEDO</span></div>
+        <div class="country-desc">World's largest arsenal. "Escalate to de-escalate" doctrine raises fears of tactical nuclear use. New Avangard hypersonic glide vehicle (Mach 27) and the nuclear-powered Burevestnik cruise missile challenge all existing defense frameworks.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#d4821a">
+        <div class="bg-flag">🇨🇳</div>
+        <div class="country-header"><div class="country-name">CHINA</div><div class="country-status status-declared">NPT P5</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value highlight">~410</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~350</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">OCT 1964</div></div>
+          <div class="meta-item"><div class="meta-label">PROJECTED 2035</div><div class="meta-value danger">~1,500</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>FASTEST GROWING ARSENAL</span><span>~410 → 1,500 by 2035</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:35%;--fill-color:#d4821a"></div></div></div>
+        <div class="delivery-tags"><span class="tag">DF-41 ICBM (15,000 KM)</span><span class="tag">DF-5B SILO ICBM</span><span class="tag">JIN-CLASS SSBN</span><span class="tag">DF-17 HYPERSONIC</span><span class="tag">H-6K BOMBER</span></div>
+        <div class="country-desc">Declared "No First Use" since 1964. Undergoing the fastest nuclear buildup of any nation — U.S. DoD projects 1,500 warheads by 2035. Developing MIRVs, hypersonic glide vehicles, and new SSBN submarines.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#1abc9c">
+        <div class="bg-flag">🇬🇧</div>
+        <div class="country-header"><div class="country-name">UNITED KINGDOM</div><div class="country-status status-nato">NPT P5 · NATO</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value">~225</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~120</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">OCT 1952</div></div>
+          <div class="meta-item"><div class="meta-label">YIELD</div><div class="meta-value highlight">~100 kt</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ARSENAL SIZE</span><span>225</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:18%;--fill-color:#1abc9c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">TRIDENT II D5 SLBM</span><span class="tag">VANGUARD-CLASS SSBN</span><span class="tag">SUCCESSOR CLASS (2030s)</span></div>
+        <div class="country-desc">Sole delivery: Trident II D5 on four Vanguard-class submarines. Continuous At-Sea Deterrent — one SSBN always on patrol. The 2021 Integrated Review raised the warhead cap from 180 to 260, reversing decades of reductions.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#1abc9c">
+        <div class="bg-flag">🇫🇷</div>
+        <div class="country-header"><div class="country-name">FRANCE</div><div class="country-status status-nato">NPT P5 · NATO</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value">~290</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~280</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">FEB 1960</div></div>
+          <div class="meta-item"><div class="meta-label">YIELD RANGE</div><div class="meta-value highlight">~100 kt – 300 kt</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ARSENAL SIZE</span><span>290</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:22%;--fill-color:#1abc9c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">M51 SLBM (10,000 KM)</span><span class="tag">TRIOMPHANT-CLASS SSBN</span><span class="tag">ASMP-A CRUISE</span><span class="tag">RAFALE F3</span><span class="tag">ASN4G (DEV.)</span></div>
+        <div class="country-desc">Independent deterrent outside NATO command. Dual-component: submarine SLBMs and air-launched cruise missiles. Developing the ASN4G hypersonic nuclear cruise missile. Conducted 210 tests at Mururoa Atoll through 1996.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#d4821a">
+        <div class="bg-flag">🇮🇳</div>
+        <div class="country-header"><div class="country-name">INDIA</div><div class="country-status status-undeclared">NON-NPT</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value highlight">~172</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~100</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">1974 &amp; 1998</div></div>
+          <div class="meta-item"><div class="meta-label">MAX RANGE</div><div class="meta-value highlight">7,000 km (AGNI-V)</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ARSENAL SIZE</span><span>172</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:14%;--fill-color:#d4821a"></div></div></div>
+        <div class="delivery-tags"><span class="tag">AGNI-V ICBM (7,000 KM)</span><span class="tag">AGNI-IV IRBM</span><span class="tag">ARIHANT SSBN</span><span class="tag">PRITHVI SRBM</span></div>
+        <div class="country-desc">Declared "No First Use" since 1998. Building full nuclear triad. Pokhran-II tests triggered international sanctions. India–Pakistan nuclear rivalry — two nuclear states sharing a contested border — is one of the world's most dangerous nuclear dyads.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#e74c3c">
+        <div class="bg-flag">🇵🇰</div>
+        <div class="country-header"><div class="country-name">PAKISTAN</div><div class="country-status status-undeclared">NON-NPT</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value danger">~170</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">~160</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">MAY 1998</div></div>
+          <div class="meta-item"><div class="meta-label">MAX RANGE</div><div class="meta-value highlight">2,750 km</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ARSENAL SIZE</span><span>170</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:13%;--fill-color:#e74c3c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">SHAHEEN-III MRBM</span><span class="tag">BABUR CRUISE</span><span class="tag">NASR TACTICAL (60 KM)</span><span class="tag">F-16 DELIVERY</span></div>
+        <div class="country-desc">No "No First Use" — explicitly reserves first use against India's conventional superiority. Developing the Nasr tactical nuclear weapon (60km range) to counter India's "Cold Start" doctrine. One of the world's fastest-growing arsenals.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#f0a030">
+        <div class="bg-flag">🇮🇱</div>
+        <div class="country-header"><div class="country-name">ISRAEL</div><div class="country-status status-undeclared">UNDECLARED</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value highlight">~90</div></div>
+          <div class="meta-item"><div class="meta-label">DEPLOYED</div><div class="meta-value">UNKNOWN</div></div>
+          <div class="meta-item"><div class="meta-label">PROGRAM BEGAN</div><div class="meta-value">~1960s</div></div>
+          <div class="meta-item"><div class="meta-label">MAX RANGE</div><div class="meta-value highlight">6,500 km (JERICHO-III)</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ESTIMATED ARSENAL</span><span>~90</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:8%;--fill-color:#f0a030"></div></div></div>
+        <div class="delivery-tags"><span class="tag">JERICHO III ICBM</span><span class="tag">F-35I ADIR</span><span class="tag">DOLPHIN SUB (SUSPECTED)</span><span class="tag">POPEYE TURBO SLCM</span></div>
+        <div class="country-desc">Policy of deliberate nuclear ambiguity — neither confirms nor denies possession. Exposed by Mordechai Vanunu in 1986. Jericho-III has an estimated range of 6,500+ km. Believed to have a submarine-based second-strike capability via Dolphin-class vessels.</div>
+      </div>
+
+      <div class="country-card" style="--accent-color:#e74c3c">
+        <div class="bg-flag">🇰🇵</div>
+        <div class="country-header"><div class="country-name">NORTH KOREA</div><div class="country-status status-declared">EX-NPT</div></div>
+        <div class="country-meta">
+          <div class="meta-item"><div class="meta-label">EST. WARHEADS</div><div class="meta-value danger">~50</div></div>
+          <div class="meta-item"><div class="meta-label">TOTAL TESTS</div><div class="meta-value danger">6</div></div>
+          <div class="meta-item"><div class="meta-label">FIRST TEST</div><div class="meta-value">OCT 2006</div></div>
+          <div class="meta-item"><div class="meta-label">MAX RANGE</div><div class="meta-value highlight">~15,000 km (HW-17)</div></div>
+        </div>
+        <div class="warhead-bar-wrap"><div class="warhead-bar-label"><span>ARSENAL (RAPIDLY GROWING)</span><span>~50+</span></div><div class="warhead-bar"><div class="warhead-fill" style="--fill-pct:6%;--fill-color:#e74c3c"></div></div></div>
+        <div class="delivery-tags"><span class="tag">HWASONG-17 ICBM</span><span class="tag">HWASONG-15 ICBM</span><span class="tag">PUKGUKSONG-3 SLBM</span><span class="tag">KN-23 TACTICAL</span></div>
+        <div class="country-desc">Withdrew from NPT in 2003. Nuclear status enshrined in the constitution. The Hwasong-17 "Monster ICBM" can theoretically reach the entire continental U.S. Developing MIRVs and miniaturized tactical warheads at accelerating pace.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div id="comparison">
+    <div class="section-header">
+      <span class="section-num">03 //</span>
+      <span class="section-title">COMPARATIVE ARSENAL INTELLIGENCE</span>
+      <div class="section-line"></div>
+    </div>
+    <div style="overflow-x:auto;border:1px solid var(--border)">
+      <table class="compare-table">
+        <thead><tr><th>#</th><th>STATE</th><th>TOTAL WARHEADS</th><th>DEPLOYED</th><th>MAX RANGE</th><th>TRIAD</th><th>NO FIRST USE</th><th>TREND</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-num">01</span></td><td><div class="country-cell"><span class="flag-lg">🇷🇺</span>Russia</div></td><td><div class="mini-bar-wrap"><span style="color:var(--red-bright);font-weight:700">6,255</span><div class="mini-bar"><div class="mini-fill" style="width:100%;background:var(--red-bright)"></div></div></div></td><td>1,558</td><td>~16,000 km</td><td style="color:var(--green)">✓ FULL</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--amber)">● STABLE</td></tr>
+          <tr><td><span class="rank-num">02</span></td><td><div class="country-cell"><span class="flag-lg">🇺🇸</span>USA</div></td><td><div class="mini-bar-wrap"><span style="color:var(--red-bright);font-weight:700">5,550</span><div class="mini-bar"><div class="mini-fill" style="width:89%;background:var(--red-bright)"></div></div></div></td><td>1,700</td><td>~13,000 km</td><td style="color:var(--green)">✓ FULL</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--cyan)">▼ REDUCING</td></tr>
+          <tr><td><span class="rank-num">03</span></td><td><div class="country-cell"><span class="flag-lg">🇨🇳</span>China</div></td><td><div class="mini-bar-wrap"><span style="color:var(--amber-bright);font-weight:700">~410</span><div class="mini-bar"><div class="mini-fill" style="width:35%;background:var(--amber-bright)"></div></div></div></td><td>~350</td><td>~15,000 km</td><td style="color:var(--green)">✓ FULL</td><td style="color:var(--green)">✓</td><td style="color:var(--red-bright)">▲ RAPID ↑</td></tr>
+          <tr><td><span class="rank-num">04</span></td><td><div class="country-cell"><span class="flag-lg">🇫🇷</span>France</div></td><td><div class="mini-bar-wrap"><span style="color:var(--text);font-weight:700">290</span><div class="mini-bar"><div class="mini-fill" style="width:22%;background:#5a7090"></div></div></div></td><td>280</td><td>~10,000 km</td><td style="color:var(--amber)">~ PARTIAL</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--amber)">● STABLE</td></tr>
+          <tr><td><span class="rank-num">05</span></td><td><div class="country-cell"><span class="flag-lg">🇬🇧</span>UK</div></td><td><div class="mini-bar-wrap"><span style="color:var(--text);font-weight:700">225</span><div class="mini-bar"><div class="mini-fill" style="width:18%;background:#5a7090"></div></div></div></td><td>120</td><td>~12,000 km</td><td style="color:var(--amber)">~ SUB ONLY</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--amber-bright)">▲ SLIGHT ↑</td></tr>
+          <tr><td><span class="rank-num">06</span></td><td><div class="country-cell"><span class="flag-lg">🇮🇳</span>India</div></td><td><div class="mini-bar-wrap"><span style="color:var(--text);font-weight:700">~172</span><div class="mini-bar"><div class="mini-fill" style="width:14%;background:#5a7090"></div></div></div></td><td>~100</td><td>~7,000 km</td><td style="color:var(--amber)">~ BUILDING</td><td style="color:var(--green)">✓</td><td style="color:var(--amber-bright)">▲ GROWING</td></tr>
+          <tr><td><span class="rank-num">07</span></td><td><div class="country-cell"><span class="flag-lg">🇵🇰</span>Pakistan</div></td><td><div class="mini-bar-wrap"><span style="color:var(--text);font-weight:700">~170</span><div class="mini-bar"><div class="mini-fill" style="width:13%;background:#5a7090"></div></div></div></td><td>~160</td><td>~2,750 km</td><td style="color:var(--red-bright)">✗ NONE</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--amber-bright)">▲ GROWING</td></tr>
+          <tr><td><span class="rank-num">08</span></td><td><div class="country-cell"><span class="flag-lg">🇮🇱</span>Israel</div></td><td><div class="mini-bar-wrap"><span style="color:var(--text);font-weight:700">~90</span><div class="mini-bar"><div class="mini-fill" style="width:8%;background:#5a7090"></div></div></div></td><td>Unknown</td><td>~6,500 km</td><td style="color:var(--text-dim)">? UNKNOWN</td><td style="color:var(--text-dim)">? AMBIGUOUS</td><td style="color:var(--amber)">● STABLE</td></tr>
+          <tr><td><span class="rank-num">09</span></td><td><div class="country-cell"><span class="flag-lg">🇰🇵</span>N. Korea</div></td><td><div class="mini-bar-wrap"><span style="color:var(--amber-bright);font-weight:700">~50</span><div class="mini-bar"><div class="mini-fill" style="width:6%;background:var(--amber-bright)"></div></div></div></td><td>Unknown</td><td>~15,000 km</td><td style="color:var(--red-bright)">✗ LIMITED</td><td style="color:var(--red-bright)">✗</td><td style="color:var(--red-bright)">▲ RAPID ↑</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REACH -->
+  <div id="reach">
+    <div class="section-header">
+      <span class="section-num">04 //</span>
+      <span class="section-title">GLOBAL STRATEGIC REACH</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="map-section">
+      <div style="font-size:10px;letter-spacing:3px;color:var(--text-dim);margin-bottom:30px">INTERCONTINENTAL REACH CAPABILITY BY STATE</div>
+      <div class="map-placeholder">
+        <div class="nuclear-dot" style="color:var(--red-bright)"><div class="dot-ring"><div class="dot-inner"></div></div><div class="dot-name">🇷🇺 RUSSIA</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">16,000 km<br>GLOBAL</div></div>
+        <div class="nuclear-dot" style="color:var(--red-bright)"><div class="dot-ring" style="animation-delay:.3s"><div class="dot-inner"></div></div><div class="dot-name">🇺🇸 USA</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">13,000 km<br>GLOBAL</div></div>
+        <div class="nuclear-dot" style="color:var(--amber-bright)"><div class="dot-ring" style="animation-delay:.6s"><div class="dot-inner"></div></div><div class="dot-name">🇨🇳 CHINA</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">15,000 km<br>GLOBAL</div></div>
+        <div class="nuclear-dot" style="color:var(--cyan)"><div class="dot-ring" style="animation-delay:.9s"><div class="dot-inner"></div></div><div class="dot-name">🇫🇷 FRANCE</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">10,000 km<br>INTERCONT.</div></div>
+        <div class="nuclear-dot" style="color:var(--cyan)"><div class="dot-ring" style="animation-delay:1.2s"><div class="dot-inner"></div></div><div class="dot-name">🇬🇧 UK</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">12,000 km<br>INTERCONT.</div></div>
+        <div class="nuclear-dot" style="color:var(--amber-bright)"><div class="dot-ring" style="animation-delay:1.5s"><div class="dot-inner"></div></div><div class="dot-name">🇰🇵 N.KOREA</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">~15,000 km<br>INTERCONT.</div></div>
+        <div class="nuclear-dot" style="color:var(--amber)"><div class="dot-ring" style="animation-delay:1.8s"><div class="dot-inner"></div></div><div class="dot-name">🇮🇳 INDIA</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">7,000 km<br>REGIONAL+</div></div>
+        <div class="nuclear-dot" style="color:var(--amber)"><div class="dot-ring" style="animation-delay:2.1s"><div class="dot-inner"></div></div><div class="dot-name">🇮🇱 ISRAEL</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">6,500 km<br>REGIONAL+</div></div>
+        <div class="nuclear-dot" style="color:var(--text-dim)"><div class="dot-ring" style="animation-delay:2.4s;border-color:var(--text-dim)"><div class="dot-inner" style="background:var(--text-dim)"></div></div><div class="dot-name">🇵🇰 PAKISTAN</div><div style="font-size:10px;color:var(--text-dim);text-align:center;margin-top:4px">2,750 km<br>REGIONAL</div></div>
+      </div>
+      <div style="margin-top:30px;border-top:1px solid var(--border);padding-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <div><div style="font-size:9px;letter-spacing:3px;color:var(--red-bright);margin-bottom:8px">GLOBAL REACH (13,000+ KM)</div><div style="font-size:12px;color:var(--text-dim);line-height:1.6">Russia, USA, China, North Korea can strike any point on Earth. These arsenals represent existential-level deterrence — and threat — to all of humanity.</div></div>
+        <div><div style="font-size:9px;letter-spacing:3px;color:var(--amber-bright);margin-bottom:8px">INTERCONTINENTAL (7,000–13,000 KM)</div><div style="font-size:12px;color:var(--text-dim);line-height:1.6">UK and France project power globally via submarine and air delivery. India's Agni-V pushes toward true ICBM status. Israel's Jericho-III covers Europe, the Middle East, and beyond.</div></div>
+        <div><div style="font-size:9px;letter-spacing:3px;color:var(--text-dim);margin-bottom:8px">REGIONAL (UP TO 3,000 KM)</div><div style="font-size:12px;color:var(--text-dim);line-height:1.6">Pakistan's Shaheen-III (2,750 km) targets India exclusively. Its Nasr tactical missile (60 km) is designed for battlefield use — dangerously lowering the nuclear threshold.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREATIES -->
+  <div id="treaties">
+    <div class="section-header">
+      <span class="section-num">05 //</span>
+      <span class="section-title">KEY TREATIES &amp; ARMS CONTROL</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="treaty-grid">
+      <div class="treaty-card"><div class="treaty-year">1968</div><div class="treaty-name">NPT</div><div class="treaty-full">Non-Proliferation Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">190 signatories. Cornerstone of global non-proliferation. Nuclear states commit to eventual disarmament; non-nuclear states agree not to acquire weapons. India, Pakistan, Israel never joined. North Korea withdrew 2003.</div><div class="treaty-status active">ACTIVE</div></div>
+      <div class="treaty-card"><div class="treaty-year">1972</div><div class="treaty-name">SALT I / ABM</div><div class="treaty-full">Strategic Arms Limitation Talks + Anti-Ballistic Missile Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">First U.S.–USSR nuclear limits agreement. The ABM Treaty preserved deterrence stability by limiting missile defense until U.S. withdrawal in 2002. Foundational for all subsequent arms control.</div><div class="treaty-status inactive">SUPERSEDED</div></div>
+      <div class="treaty-card"><div class="treaty-year">1987</div><div class="treaty-name">INF TREATY</div><div class="treaty-full">Intermediate-Range Nuclear Forces Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">Eliminated all U.S. and Soviet ground-launched missiles with ranges of 500–5,500 km. Destroyed ~2,700 missiles. U.S. withdrew in 2019 citing Russian violations, reopening the most destabilizing class of nuclear weapons.</div><div class="treaty-status inactive">COLLAPSED 2019</div></div>
+      <div class="treaty-card"><div class="treaty-year">1991</div><div class="treaty-name">START I</div><div class="treaty-full">Strategic Arms Reduction Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">Reduced U.S. and Soviet strategic warheads to 6,000 each. Led to the verified destruction of thousands of weapons. Expired 2009, succeeded by New START. A landmark of post-Cold War cooperation.</div><div class="treaty-status inactive">EXPIRED</div></div>
+      <div class="treaty-card"><div class="treaty-year">1996</div><div class="treaty-name">CTBT</div><div class="treaty-full">Comprehensive Nuclear Test Ban Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">Bans all nuclear test explosions globally. 186 signatories but NOT in force — 8 key states including the U.S., China, India, Pakistan, and Israel have not ratified. Monitored by 337 global seismic stations.</div><div class="treaty-status inactive">NOT IN FORCE</div></div>
+      <div class="treaty-card"><div class="treaty-year">2010</div><div class="treaty-name">NEW START</div><div class="treaty-full">New Strategic Arms Reduction Treaty</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">Limited U.S. and Russia to 1,550 deployed strategic warheads each. Russia suspended participation in February 2023 amid the Ukraine war — the last bilateral nuclear limits framework now in collapse.</div><div class="treaty-status inactive">SUSPENDED 2023</div></div>
+      <div class="treaty-card"><div class="treaty-year">2017</div><div class="treaty-name">TPNW</div><div class="treaty-full">Treaty on the Prohibition of Nuclear Weapons</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">First treaty to comprehensively ban nuclear weapons. Entered into force January 2021. 93 signatories — but none of the 9 nuclear-armed states or NATO allies have signed. Historic but largely symbolic.</div><div class="treaty-status active">IN FORCE</div></div>
+      <div class="treaty-card"><div class="treaty-year">1959+</div><div class="treaty-name">NWFZs</div><div class="treaty-full">Nuclear Weapon Free Zone Treaties</div><div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);line-height:1.5">Six zones established: Antarctica (1959), Latin America — Tlatelolco (1967), South Pacific — Rarotonga (1985), Southeast Asia — Bangkok (1995), Africa — Pelindaba (2009), Central Asia (2009). Cover most of the Southern Hemisphere.</div><div class="treaty-status active">ACTIVE</div></div>
+    </div>
+  </div>
+
+</main>
+<footer>
+  <div class="footer-text">NUCLEAR POWERS INTELLIGENCE PLATFORM · EDUCATIONAL USE ONLY</div>
+  <div class="footer-text">SOURCES: SIPRI · FAS · BULLETIN OF ATOMIC SCIENTISTS · U.S. DOD · 2024–2025</div>
+  <div class="footer-text classification" style="animation-duration:3s">⬛ OPEN SOURCE DATA</div>
+</footer>
+<script>
+function updateClock(){const n=new Date(),h=String(n.getUTCHours()).padStart(2,'0'),m=String(n.getUTCMinutes()).padStart(2,'0'),s=String(n.getUTCSeconds()).padStart(2,'0');document.getElementById('clock').textContent=h+':'+m+':'+s+' UTC'}
+updateClock();setInterval(updateClock,1000);
+window.addEventListener('load',()=>{setTimeout(()=>{document.querySelectorAll('.warhead-fill').forEach(el=>el.classList.add('animated'))},600)});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.warhead-fill').forEach(b=>b.classList.add('animated'))})},{threshold:.2});
+document.querySelectorAll('.country-card').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
